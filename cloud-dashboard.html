@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Computing Digital Library | Dashboard</title>
+
+    <link rel="stylesheet" href="script.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body class="dashboard-page">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+        <img src="images/mabu-logo.png" alt="MBU Logo" onerror="this.style.display='none';">
+        <div>
+            <h3>Cloud Computing</h3>
+            <span>Digital Library</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <button class="nav-item active" onclick="showSection('home', this)">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('subject', this)">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Subject</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('hackathons', this)">
+            <i class="fa-solid fa-trophy"></i>
+            <span>Hackathons</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('projects', this)">
+            <i class="fa-solid fa-diagram-project"></i>
+            <span>Projects</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('skills', this)">
+            <i class="fa-solid fa-award"></i>
+            <span>Skills</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('career', this)">
+            <i class="fa-solid fa-road"></i>
+            <span>Career</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('modules', this)">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Modules</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('labs', this)">
+            <i class="fa-solid fa-flask"></i>
+            <span>Lab Assignments</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('tools', this)">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>Tools</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('resources', this)">
+            <i class="fa-solid fa-folder-open"></i>
+            <span>Resources</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('ai', this)">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI Model</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('profile', this)">
+            <i class="fa-solid fa-user"></i>
+            <span>My Profile</span>
+        </button>
+
+    </nav>
+
+    <!-- STUDENT ID CARD -->
+    <div class="sidebar-id-card">
+
+        <div class="id-card-header">
+            <img src="images/mabu-logo.png" alt="MBU Logo" onerror="this.style.display='none';">
+            <div>
+                <strong>MOHAN BABU</strong>
+                <span>UNIVERSITY</span>
+            </div>
+        </div>
+
+        <div class="id-card-label">STUDENT ID CARD</div>
+
+        <img
+            class="id-card-photo"
+            src="images/profile.jpg"
+            alt="Ganta Rahul Profile Photo"
+            onerror="this.style.display='none';"
+        >
+
+        <h3>GANTA RAHUL</h3>
+        <p class="id-card-course">B.Tech - CSE (Cloud Computing)</p>
+
+        <div class="id-card-details">
+            <div>
+                <span>Register No.</span>
+                <strong>24102A030028</strong>
+            </div>
+
+            <div>
+                <span>Year / Semester</span>
+                <strong>III Year / VI Sem</strong>
+            </div>
+
+            <div>
+                <span>Section</span>
+                <strong>DS-1</strong>
+            </div>
+
+            <div>
+                <span>Academic Year</span>
+                <strong>2026-27</strong>
+            </div>
+        </div>
+
+        <div class="id-card-footer">
+            <i class="fa-solid fa-graduation-cap"></i>
+            CLOUD COMPUTING DEPARTMENT
+        </div>
+
+    </div>
+
+    <div class="sidebar-bottom">
+        <button class="nav-item" onclick="logout()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </button>
+    </div>
+
+</aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <button class="menu-btn" onclick="toggleSidebar()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="topbar-title">
+                <h2>Cloud Computing Digital Library</h2>
+                <p>Deploy • Scale • Virtualize • Secure</p>
+            </div>
+
+            <div class="topbar-profile" onclick="showSection('profile')">
+                <img src="images/profile.jpg" alt="Profile" onerror="this.style.display='none';">
+                <div>
+                    <strong>GANTA RAHUL</strong>
+                    <span>DS-1</span>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- ================= HOME ================= -->
+
+        <section id="home" class="page-section active-section">
+
+            <div class="hero-section">
+
+                <div class="hero-text">
+
+                    <span class="welcome-tag">
+                        👋 Welcome Back, GANTA RAHUL!
+                    </span>
+
+                    <h1>
+                        Explore the World of
+                        <span>Cloud Computing</span>
+                    </h1>
+
+                    <p>
+                        Your personal digital library for learning
+                        Cloud Architecture, Virtualization, Docker,
+                        Kubernetes, AWS, Azure and Cloud Security.
+                    </p>
+
+                    <button
+                        class="primary-btn"
+                        onclick="showSection('modules')"
+                    >
+                        Explore Modules
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="floating-card card-one">
+                        ☁️
+                        <span>AWS &amp; Azure</span>
+                    </div>
+
+                    <div class="floating-card card-two">
+                        🐳
+                        <span>Docker</span>
+                    </div>
+
+                    <div class="floating-card card-three">
+                        ☸️
+                        <span>Kubernetes</span>
+                    </div>
+
+                    <div class="data-circle">
+                        <i class="fa-solid fa-cloud"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- QUICK STATS -->
+
+            <div class="section-heading">
+                <div>
+                    <h2>Learning Overview</h2>
+                    <p>Your Cloud Computing learning journey</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div>
+                        <h3>5</h3>
+                        <p>Modules</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <div>
+                        <h3>10+</h3>
+                        <p>Cloud Labs</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-brands fa-docker"></i>
+                    </div>
+                    <div>
+                        <h3>15+</h3>
+                        <p>Cloud Tools</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <h3>AI</h3>
+                        <p>Cloud Assistant</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- MODULE PREVIEW -->
+
+            <div class="section-heading">
+                <div>
+                    <h2>Cloud Computing Modules</h2>
+                    <p>Five modules to master Cloud architecture and services</p>
+                </div>
+
+                <button
+                    class="view-btn"
+                    onclick="showSection('modules')"
+                >
+                    View All
+                </button>
+            </div>
+
+            <div class="module-grid">
+
+                <div class="module-card module-purple">
+                    <div class="module-number">01</div>
+                    <i class="fa-solid fa-cloud module-icon"></i>
+                    <h3>Introduction to Cloud Computing &amp; Models</h3>
+                    <p>Learn NIST cloud characteristics, IaaS, PaaS, SaaS, and deployment models.</p>
+                    <a class="module-btn" href="cloud-module1.html">Start Learning →</a>
+                </div>
+
+                <div class="module-card module-blue">
+                    <div class="module-number">02</div>
+                    <i class="fa-solid fa-server module-icon"></i>
+                    <h3>Virtualization &amp; Hypervisors</h3>
+                    <p>Understand Type-1 and Type-2 hypervisors, VMs, and resource pooling.</p>
+                    <button class="module-btn" onclick="showSection('modules')">Start Learning →</button>
+                </div>
+
+                <div class="module-card module-green">
+                    <div class="module-number">03</div>
+                    <i class="fa-brands fa-docker module-icon"></i>
+                    <h3>Containers, Docker &amp; Kubernetes</h3>
+                    <p>Build container images, orchestrate clusters, and manage microservices.</p>
+                    <button class="module-btn" onclick="showSection('modules')">Start Learning →</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= SUBJECT ================= -->
+
+        <section id="subject" class="page-section">
+
+            <div class="page-title">
+                <span>🎯 Select Subject</span>
+                <h1>Choose Subject Portal</h1>
+                <p>Select Data Science or Cloud Computing to open its Digital Library.</p>
+            </div>
+
+            <div class="subject-panel">
+                <h3>Available Subjects</h3>
+                <p>Select a subject below to open it just like from the starting page.</p>
+
+                <div class="portal-options-vertical">
+                    <a href="dashboard.html" class="portal-option-card">
+                        <div class="portal-option-left">
+                            <div class="portal-option-icon">📊</div>
+                            <div class="portal-option-text">
+                                <strong>Data Science</strong>
+                                <span>Open Data Science Digital Library</span>
+                            </div>
+                        </div>
+                        <span class="portal-option-arrow">Open →</span>
+                    </a>
+
+                    <a href="cloud-dashboard.html" class="portal-option-card cloud-option">
+                        <div class="portal-option-left">
+                            <div class="portal-option-icon">☁️</div>
+                            <div class="portal-option-text">
+                                <strong>Cloud Computing</strong>
+                                <span>Open Cloud Computing Digital Library</span>
+                            </div>
+                        </div>
+                        <span class="portal-option-arrow">Open →</span>
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= HACKATHONS ================= -->
+
+        <section id="hackathons" class="page-section"></section>
+
+        <!-- ================= PROJECTS ================= -->
+
+        <section id="projects" class="page-section"></section>
+
+        <!-- ================= SKILLS ================= -->
+
+        <section id="skills" class="page-section"></section>
+
+        <!-- ================= CAREER ================= -->
+
+        <section id="career" class="page-section"></section>
+
+        <!-- ================= MODULES ================= -->
+
+        <section id="modules" class="page-section">
+
+            <div class="page-title">
+                <span>☁️ Learning Path</span>
+                <h1>Cloud Computing Modules</h1>
+                <p>Complete five modules and build your Cloud Engineering skills.</p>
+            </div>
+
+            <div class="all-module-grid">
+
+                <div class="big-module-card purple-card">
+                    <span>MODULE 01</span>
+                    <i class="fa-solid fa-cloud"></i>
+                    <h2>Introduction to Cloud Computing &amp; Service Models</h2>
+                    <p>
+                        Cloud evolution, NIST characteristics, IaaS, PaaS, SaaS,
+                        Public, Private, Hybrid and Community clouds.
+                    </p>
+                    <div class="topic-tags">
+                        <span>IaaS / PaaS / SaaS</span>
+                        <span>Hybrid Cloud</span>
+                        <span>SLA</span>
+                    </div>
+                    <a class="module-btn" href="cloud-module1.html">Open Module →</a>
+                </div>
+
+                <div class="big-module-card blue-card">
+                    <span>MODULE 02</span>
+                    <i class="fa-solid fa-server"></i>
+                    <h2>Virtualization &amp; Cloud Infrastructure</h2>
+                    <p>
+                        CPU, memory, storage and network virtualization,
+                        hypervisors (KVM, VMware ESXi, VirtualBox) and live migration.
+                    </p>
+                    <div class="topic-tags">
+                        <span>Hypervisors</span>
+                        <span>Virtual Machines</span>
+                        <span>Storage</span>
+                    </div>
+                    <button class="module-btn" onclick="alert('Module 02 notes: Virtualization & Hypervisors loaded.')">Open Module →</button>
+                </div>
+
+                <div class="big-module-card green-card">
+                    <span>MODULE 03</span>
+                    <i class="fa-brands fa-docker"></i>
+                    <h2>Containers, Docker &amp; Kubernetes</h2>
+                    <p>
+                        Containerization vs VMs, Dockerfiles, Docker Compose,
+                        Kubernetes pods, deployments, services and autoscaling.
+                    </p>
+                    <div class="topic-tags">
+                        <span>Docker</span>
+                        <span>Kubernetes</span>
+                        <span>Microservices</span>
+                    </div>
+                    <button class="module-btn" onclick="alert('Module 03 notes: Containers, Docker & Kubernetes loaded.')">Open Module →</button>
+                </div>
+
+                <div class="big-module-card orange-card">
+                    <span>MODULE 04</span>
+                    <i class="fa-brands fa-aws"></i>
+                    <h2>Cloud Platforms: AWS, Azure &amp; GCP</h2>
+                    <p>
+                        Compute instances, object storage, VPC networking,
+                        load balancing, serverless functions and IAM policies.
+                    </p>
+                    <div class="topic-tags">
+                        <span>AWS EC2 &amp; S3</span>
+                        <span>Serverless</span>
+                        <span>VPC</span>
+                    </div>
+                    <button class="module-btn" onclick="alert('Module 04 notes: Cloud Platforms loaded.')">Start Learning →</button>
+                </div>
+
+                <div class="big-module-card pink-card">
+                    <span>MODULE 05</span>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h2>Cloud Security, DevOps &amp; Governance</h2>
+                    <p>
+                        Shared responsibility model, encryption, zero-trust access,
+                        Terraform Infrastructure as Code and CI/CD pipelines.
+                    </p>
+                    <div class="topic-tags">
+                        <span>IAM</span>
+                        <span>Terraform</span>
+                        <span>CI/CD</span>
+                    </div>
+                    <button class="module-btn" onclick="alert('Module 05 notes: Cloud Security & DevOps loaded.')">Open Module →</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= LABS ================= -->
+
+        <section id="labs" class="page-section">
+
+            <div class="page-title">
+                <span>💻 Practical Learning</span>
+                <h1>Cloud Lab Assignments</h1>
+                <p>Hands-on Cloud Computing experiments and deployment labs.</p>
+            </div>
+
+            <div class="lab-grid">
+
+                <div class="lab-card">
+                    <div class="lab-number">EXP 01</div>
+                    <div class="lab-icon">🖥️</div>
+                    <h3>Virtual Machine Setup</h3>
+                    <p>Install and configure Linux guest VMs with bridged networking.</p>
+                    <button class="ds-btn" onclick="alert('Lab 01: Create VM with 2 vCPU, 4GB RAM, and configure SSH access.')">View Guide →</button>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-number">EXP 02</div>
+                    <div class="lab-icon">🐳</div>
+                    <h3>Docker Containerization</h3>
+                    <p>Write a Dockerfile, build an image, and expose a web service.</p>
+                    <button class="ds-btn" onclick="alert('Lab 02: docker build -t webapp . && docker run -p 8080:80 webapp')">View Guide →</button>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-number">EXP 03</div>
+                    <div class="lab-icon">☸️</div>
+                    <h3>Kubernetes Pod Deployment</h3>
+                    <p>Deploy scaled replicas and expose services via kubectl.</p>
+                    <button class="ds-btn" onclick="alert('Lab 03: kubectl apply -f deployment.yaml && kubectl get pods')">View Guide →</button>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-number">EXP 04</div>
+                    <div class="lab-icon">🪣</div>
+                    <h3>Cloud Object Storage</h3>
+                    <p>Create storage buckets, lifecycle rules, and access policies.</p>
+                    <button class="ds-btn" onclick="alert('Lab 04: Configure private bucket, versioning, and IAM role.')">View Guide →</button>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-number">EXP 05</div>
+                    <div class="lab-icon">⚡</div>
+                    <h3>Serverless Functions</h3>
+                    <p>Build and trigger event-driven cloud functions via API Gateway.</p>
+                    <button class="ds-btn" onclick="alert('Lab 05: Deploy HTTP-triggered serverless function with logging.')">View Guide →</button>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-number">EXP 06</div>
+                    <div class="lab-icon">🏗️</div>
+                    <h3>Terraform IaC</h3>
+                    <p>Provision VPC subnets and compute instances declaratively.</p>
+                    <button class="ds-btn" onclick="alert('Lab 06: Run terraform init, terraform plan, and terraform apply.')">View Guide →</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= TOOLS ================= -->
+
+        <section id="tools" class="page-section">
+
+            <div class="page-title">
+                <span>🛠️ Cloud Toolkit</span>
+                <h1>Cloud Computing Tools</h1>
+                <p>Industry-standard platforms and tools used in Cloud Engineering.</p>
+            </div>
+
+            <div class="tools-grid">
+
+                <div class="tool-card" onclick="window.open('https://aws.amazon.com/', '_blank')">
+                    <i class="fa-brands fa-aws"></i>
+                    <h3>AWS</h3>
+                    <p>EC2, S3, Lambda, RDS and VPC cloud services.</p>
+                </div>
+
+                <div class="tool-card" onclick="window.open('https://azure.microsoft.com/', '_blank')">
+                    <strong class="tool-text">AZ</strong>
+                    <h3>Microsoft Azure</h3>
+                    <p>Enterprise VMs, AKS and Azure Functions.</p>
+                </div>
+
+                <div class="tool-card" onclick="window.open('https://cloud.google.com/', '_blank')">
+                    <strong class="tool-text">GCP</strong>
+                    <h3>Google Cloud</h3>
+                    <p>Compute Engine, Cloud Run and GKE clusters.</p>
+                </div>
+
+                <div class="tool-card" onclick="window.open('https://www.docker.com/', '_blank')">
+                    <i class="fa-brands fa-docker"></i>
+                    <h3>Docker</h3>
+                    <p>Build, ship and run containerized applications.</p>
+                </div>
+
+                <div class="tool-card" onclick="window.open('https://kubernetes.io/', '_blank')">
+                    <strong class="tool-text">K8s</strong>
+                    <h3>Kubernetes</h3>
+                    <p>Automated container orchestration and scaling.</p>
+                </div>
+
+                <div class="tool-card" onclick="window.open('https://www.terraform.io/', '_blank')">
+                    <strong class="tool-text">TF</strong>
+                    <h3>Terraform</h3>
+                    <p>Infrastructure as Code across multi-cloud providers.</p>
+                </div>
+
+                <div class="tool-card" onclick="window.open('https://www.linux.org/', '_blank')">
+                    <i class="fa-brands fa-linux"></i>
+                    <h3>Linux CLI</h3>
+                    <p>Shell administration, networking and systemd services.</p>
+                </div>
+
+                <div class="tool-card" onclick="window.open('https://github.com/', '_blank')">
+                    <i class="fa-brands fa-github"></i>
+                    <h3>GitHub Actions</h3>
+                    <p>Automated CI/CD cloud build and deployment workflows.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= RESOURCES ================= -->
+
+        <section id="resources" class="page-section">
+
+            <div class="page-title">
+                <span>📖 Study Materials</span>
+                <h1>Cloud Learning Resources</h1>
+                <p>Study notes, architecture guides and cloud video tutorials.</p>
+            </div>
+
+            <div class="resource-grid">
+
+                <div class="resource-card">
+                    <div>
+                        <div class="resource-icon">☁️</div>
+                        <h3>Cloud Architecture Notes</h3>
+                        <p>Service models, deployment patterns and elasticity fundamentals.</p>
+                    </div>
+                    <button onclick="resourceMessage('Cloud Architecture Notes')">Open Notes →</button>
+                </div>
+
+                <div class="resource-card">
+                    <div>
+                        <div class="resource-icon">🖥️</div>
+                        <h3>Virtualization Guide</h3>
+                        <p>Hypervisors, virtual networking, snapshots and VM migration.</p>
+                    </div>
+                    <button onclick="resourceMessage('Virtualization Guide')">Open Notes →</button>
+                </div>
+
+                <div class="resource-card">
+                    <div>
+                        <div class="resource-icon">🐳</div>
+                        <h3>Docker &amp; Kubernetes Cheat Sheet</h3>
+                        <p>Essential CLI commands for containers, pods and deployments.</p>
+                    </div>
+                    <button onclick="resourceMessage('Docker & Kubernetes Cheat Sheet')">Open Notes →</button>
+                </div>
+
+                <div class="resource-card">
+                    <div>
+                        <div class="resource-icon">🔐</div>
+                        <h3>Cloud Security Notes</h3>
+                        <p>IAM roles, encryption at rest/transit and shared responsibility.</p>
+                    </div>
+                    <button onclick="resourceMessage('Cloud Security Notes')">Open Notes →</button>
+                </div>
+
+                <div class="resource-card">
+                    <div>
+                        <div class="resource-icon">📺</div>
+                        <h3>AWS Cloud Practitioner</h3>
+                        <p>Core AWS services, billing, networking and IAM walkthroughs.</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=AWS+Cloud+Practitioner+full+course" target="_blank" rel="noopener noreferrer">Watch Tutorial ▶</a>
+                </div>
+
+                <div class="resource-card">
+                    <div>
+                        <div class="resource-icon">🐳</div>
+                        <h3>Docker Full Course</h3>
+                        <p>Learn Docker images, volumes, networks and Compose.</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=Docker+full+course+beginners" target="_blank" rel="noopener noreferrer">Watch Tutorial ▶</a>
+                </div>
+
+                <div class="resource-card">
+                    <div>
+                        <div class="resource-icon">☸️</div>
+                        <h3>Kubernetes Basics</h3>
+                        <p>Understand clusters, pods, services and ingress routing.</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=Kubernetes+tutorial+for+beginners" target="_blank" rel="noopener noreferrer">Watch Tutorial ▶</a>
+                </div>
+
+                <div class="resource-card">
+                    <div>
+                        <div class="resource-icon">🏗️</div>
+                        <h3>Terraform IaC Tutorial</h3>
+                        <p>Provision and manage cloud resources using HCL templates.</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=Terraform+tutorial+beginners" target="_blank" rel="noopener noreferrer">Watch Tutorial ▶</a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= AI ================= -->
+
+        <section id="ai" class="page-section">
+
+            <div class="ai-container">
+
+                <div class="ai-icon">🤖</div>
+
+                <h1>Cloud Computing AI Assistant</h1>
+
+                <p>
+                    Your intelligent learning companion for Cloud Architecture,
+                    Docker, Kubernetes, Virtualization and Cloud Security.
+                </p>
+
+                <div class="ai-chat">
+
+                    <div id="aiChatLog">
+                        <div class="ai-message">
+                            <strong>🤖 AI Assistant</strong>
+                            <p>
+                                Hi GANTA RAHUL! 👋
+                                Ask me anything about Cloud Computing, Virtualization,
+                                Docker, Kubernetes, AWS, or Cloud Security.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ai-input">
+                        <input
+                            type="text"
+                            id="aiQuestion"
+                            placeholder="Ask your Cloud Computing question..."
+                            onkeydown="if(event.key==='Enter') askAI()"
+                        >
+                        <button onclick="askAI()">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= PROFILE ================= -->
+
+        <section id="profile" class="page-section">
+
+            <div class="page-title">
+                <span>👤 Student Account</span>
+                <h1>My Profile</h1>
+                <p>Student academic and personal information.</p>
+            </div>
+
+            <div class="profile-layout">
+
+                <div class="profile-card">
+                    <img src="images/profile.jpg" alt="Profile" onerror="this.style.display='none';">
+                    <h2>GANTA RAHUL</h2>
+                    <p>CSE - Cloud Computing</p>
+                    <span class="student-badge">DS-1</span>
+                </div>
+
+                <div class="details-card">
+
+                    <h2>Student Details</h2>
+
+                    <div class="details-grid">
+                        <div class="detail-item"><span>Name</span><strong>GANTA RAHUL</strong></div>
+                        <div class="detail-item"><span>Register Number</span><strong>24102A030028</strong></div>
+                        <div class="detail-item"><span>College / University</span><strong>Mohan Babu University</strong></div>
+                        <div class="detail-item"><span>Course</span><strong>B.Tech</strong></div>
+                        <div class="detail-item"><span>Branch</span><strong>CSE - Cloud Computing</strong></div>
+                        <div class="detail-item"><span>Year</span><strong>3rd Year</strong></div>
+                        <div class="detail-item"><span>Semester</span><strong>VI Semester</strong></div>
+                        <div class="detail-item"><span>Section</span><strong>DS-1</strong></div>
+                        <div class="detail-item"><span>Academic Year</span><strong>2026-27</strong></div>
+                        <div class="detail-item"><span>Department</span><strong>Cloud Computing</strong></div>
+                    </div>
+
+                    <div class="faculty-box">
+                        <div class="faculty-icon">👨‍🏫</div>
+                        <div>
+                            <span>Faculty / Lecturer</span>
+                            <strong>S.Bosu Babu</strong>
+                            <small>Subject: CLOUD COMPUTING</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+            <p>© 2026 Cloud Computing Digital Library</p>
+            <span>Mohan Babu University • Cloud Computing Department</span>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
